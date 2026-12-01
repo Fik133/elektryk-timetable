@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl" data-repo="__REPO__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan lekcji ZSEiO: aplikacja na Androida</title>
+<meta name="description" content="Darmowa aplikacja z planem lekcji i zastępstwami ZSEiO Krosno. Plan klas, nauczycieli i sal, zastępstwa na żywo z EduPage, działa offline. Pobierz APK.">
+<meta name="theme-color" content="#e4e4e4">
+<meta property="og:title" content="Plan lekcji ZSEiO: aplikacja na Androida">
+<meta property="og:description" content="Plan lekcji i zastępstwa w telefonie. Bez konta, bez reklam, za darmo.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#e4e4e4;--sf:#f6f6f6;--tx:#1a1a1a;--mu:#595959;--bd:#b9b9b9;--ac:#ff6a1f;--on:#141414;
+--mono:ui-monospace,"JetBrains Mono","SF Mono","Roboto Mono",Consolas,"Liberation Mono",monospace;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e0e;--sf:#171717;--tx:#ededed;--mu:#a0a0a0;--bd:#363636;--ac:#ff7a33}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 var(--mono);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%}
+a{color:inherit}:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:12px}
+.frame{border:1px solid var(--bd)}
+.top{display:flex;align-items:center;gap:14px;padding:0 14px;min-height:52px;border-bottom:1px solid var(--bd);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.mk{width:12px;height:12px;background:var(--ac);flex:none}.top .sp{flex:1}
+.top a{text-decoration:none;padding:14px 0}.top a:hover{color:var(--ac)}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;border-bottom:1px solid var(--bd)}
+.hero>div{padding:28px 20px}.hero>div+div{border-left:1px solid var(--bd);background:var(--sf);display:flex;justify-content:center;align-items:center}
+h1{margin:0 0 18px;font:800 clamp(40px,8.4vw,84px)/.92 var(--mono);letter-spacing:-.06em;text-transform:uppercase}
+.lead{max-width:46ch;margin:0 0 26px;color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;background:var(--ac);color:var(--on);font:700 14px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 0 0;font-size:12px;color:var(--mu)}
+.sha{margin-top:10px;font-size:11px;color:var(--mu);overflow-wrap:anywhere}.sha[hidden]{display:none}
+.phone{width:min(260px,100%);border:2px solid var(--tx);background:var(--bg);padding-bottom:6px}
+.phone .ph{background:var(--tx);color:var(--sf);padding:8px 10px;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.phone .tabs{display:flex;border-bottom:1px solid var(--bd);font-size:10px;text-transform:uppercase}.phone .tabs span{flex:1;text-align:center;padding:7px 0;background:var(--sf)}.phone .tabs .on{background:var(--ac);color:var(--on);font-weight:700}
+.phone .row{display:grid;grid-template-columns:34px 1fr;gap:1px;background:var(--bd);border-bottom:1px solid var(--bd)}
+.phone .row>*{background:var(--sf);padding:7px 6px;font-size:10px}.phone .row b{font-size:14px;display:block;line-height:1.1}
+.phone .row .l{border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--sf))}.phone .row .l b{font-size:12px}
+.phone .sb{margin:8px;padding:7px 8px;border-left:4px solid var(--ac);background:var(--sf);font-size:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border-bottom:1px solid var(--bd)}
+.grid>div{background:var(--sf);padding:20px 18px}.grid h3,.steps h3{margin:0 0 6px;font-size:14px;display:flex;align-items:center;gap:10px}.grid h3::before{content:"";width:9px;height:9px;background:var(--ac);flex:none}
+.grid p,.steps p{margin:0;color:var(--mu);font-size:13px}
+section{border-bottom:1px solid var(--bd)}section>h2{margin:0;padding:14px 18px;border-bottom:1px solid var(--bd);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:flex;gap:10px;align-items:center}section>h2::before{content:"";width:10px;height:10px;background:var(--ac)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd)}
+.steps li{background:var(--sf);padding:18px;counter-increment:s}.steps li::before{content:counter(s);display:block;font:800 36px/1 var(--mono);color:var(--ac);margin-bottom:10px}
+.note{padding:14px 18px;font-size:13px;color:var(--mu)}.note b{color:var(--tx)}
+details{border-top:1px solid var(--bd);background:var(--sf)}details:first-of-type{border-top:0}
+summary{cursor:pointer;padding:16px 18px;font-weight:700;min-height:48px;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--ac);font-size:20px;line-height:1}details[open] summary::after{content:"−"}
+details p{margin:0;padding:0 18px 18px;color:var(--mu);max-width:70ch}
+footer{padding:16px 18px;font-size:12px;color:var(--mu)}footer p{margin:0 0 6px;max-width:80ch}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero>div+div{border-left:0;border-top:1px solid var(--bd)}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.top nav{display:none}.btn{width:100%}.wrap{padding:8px}}
+@media (max-width:420px){.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body><div class="wrap"><div class="frame">
+<header class="top"><span class="mk"></span><strong>Plan lekcji ZSEiO</strong><span class="sp"></span>
+<nav style="display:flex;gap:18px"><a href="#funkcje">Funkcje</a><a href="#instalacja">Instalacja</a><a href="#faq">Pytania</a></nav></header>
+
+<main>
+<div class="hero">
+ <div>
+  <h1>Plan lekcji w telefonie</h1>
+  <p class="lead">Plan klas, nauczycieli i sal oraz zastępstwa z EduPage ZSEiO Krosno. Bez konta, bez reklam, za darmo.</p>
+  <a class="btn" id="dl" href="https://github.com/__REPO__/releases/latest/download/plan-lekcji.apk" download>Pobierz na Androida</a>
+  <div class="meta"><span>Android 6.0 lub nowszy</span><span id="ver"></span></div>
+  <p class="sha" id="sha" hidden>SHA-256: <span id="shav"></span></p>
+ </div>
+ <div aria-hidden="true">
+  <div class="phone">
+   <div class="ph">Plan lekcji</div>
+   <div class="tabs"><span class="on">Klasa</span><span>Nauczyciel</span><span>Sala</span></div>
+   <div class="row"><div><b>1</b>7:55</div><div class="l" style="--c:#2563eb"><b>Matematyka</b>sala 12</div></div>
+   <div class="row"><div><b>2</b>8:45</div><div class="l" style="--c:#16a34a"><b>Informatyka</b>sala 4</div></div>
+   <div class="row"><div><b>3</b>9:35</div><div class="l" style="--c:#d97706"><b>Język polski</b>sala 7</div></div>
+   <div class="sb"><b>Zastępstwa</b><br>Lekcja 2: zmiana nauczyciela</div>
+  </div>
+ </div>
+</div>
+
+<section id="funkcje"><h2>Co potrafi</h2>
+<div class="grid">
+ <div><h3>Trzy widoki planu</h3><p>Wybierz klasę, nauczyciela albo salę. Przełączasz tydzień A i B oraz dni.</p></div>
+ <div><h3>Zastępstwa na żywo</h3><p>Dane prosto z EduPage, na wybrany dzień. Filtr pokazuje tylko to, co dotyczy Ciebie.</p></div>
+ <div><h3>Działa bez internetu</h3><p>Ostatni pobrany plan jest zapisany w telefonie i widoczny w każdej chwili.</p></div>
+ <div><h3>Jasny i ciemny motyw</h3><p>Dopasowuje się do ustawień telefonu.</p></div>
+ <div><h3>Bez konta i reklam</h3><p>Nie logujesz się, nie podajesz danych. Aplikacja niczego o Tobie nie zbiera.</p></div>
+ <div><h3>Darmowa i otwarta</h3><p>Kod źródłowy jest publiczny, więc każdy może sprawdzić, co robi aplikacja.</p></div>
+</div></section>
+
+<section id="instalacja"><h2>Instalacja w 4 krokach</h2>
+<ol class="steps">
+ <li><h3>Pobierz plik</h3><p>Dotknij przycisku „Pobierz na Androida". Plik ma rozszerzenie .apk.</p></li>
+ <li><h3>Otwórz go</h3><p>Otwórz pobrany plik z powiadomienia albo z folderu Pobrane.</p></li>
+ <li><h3>Zezwól na instalację</h3><p>Android zapyta o zgodę dla przeglądarki. Włącz „Zezwalaj z tego źródła".</p></li>
+ <li><h3>Gotowe</h3><p>Dotknij „Zainstaluj" i otwórz aplikację „Plan lekcji ZSEiO".</p></li>
+</ol>
+<p class="note"><b>Aktualizacja:</b> pobierz nowy plik i zainstaluj go na wierzch, dane zostaną zachowane. <b>iPhone:</b> aplikacji na iOS na razie nie ma.</p></section>
+
+<section id="faq"><h2>Pytania</h2>
+<details><summary>Czy to bezpieczne?</summary><p>Aplikacja nie jest w Google Play, dlatego Android pokazuje ostrzeżenie przy instalacji z pliku. Kod jest publiczny, a przy przycisku pobierania widać sumę SHA-256 pliku, którą możesz porównać z własną (np. aplikacją „Hash Droid").</p></details>
+<details><summary>Skąd aplikacja bierze dane?</summary><p>Z publicznych stron EduPage szkoły. Łączy się wyłącznie z elektryk.edupage.org i nie wysyła danych do nikogo innego.</p></details>
+<details><summary>Dlaczego nie widzę zastępstw?</summary><p>Szkoła mogła jeszcze ich nie opublikować na dany dzień albo nie ma zastępstw. Sprawdź też, czy telefon ma internet i czy wybrana data jest poprawna.</p></details>
+<details><summary>Plan jest nieaktualny. Co robić?</summary><p>Uruchom aplikację z internetem. Plan odświeża się przy starcie i po powrocie do aplikacji po ponad 10 minutach.</p></details>
+<details><summary>Czy to oficjalna aplikacja szkoły?</summary><p>Nie. To niezależny, społeczny projekt. W razie rozbieżności obowiązuje plan i zastępstwa publikowane przez szkołę w EduPage.</p></details>
+</section>
+</main>
+<footer><p>Nieoficjalna aplikacja, niezwiązana ze ZSEiO Krosno ani z firmą EduPage. Nazwy należą do ich właścicieli.</p>
+<p>Strona nie używa ciasteczek ani analityki. <a href="https://github.com/__REPO__">Kod źródłowy</a> · <a href="https://github.com/__REPO__/releases">Wszystkie wersje</a></p></footer>
+</div></div>
+<script>
+(function(){
+ var repo=document.documentElement.dataset.repo;if(!repo||repo.indexOf('__')===0)return;
+ fetch('https://api.github.com/repos/'+repo+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}})
+ .then(function(r){return r.ok?r.json():Promise.reject()})
+ .then(function(j){var a=(j.assets||[]).find(function(x){return x.name==='plan-lekcji.apk'});if(!a)return;
+  document.getElementById('ver').textContent='Wersja '+j.tag_name+', '+(a.size/1048576).toFixed(1).replace('.',',')+' MB, '+new Date(j.published_at).toLocaleDateString('pl-PL');
+  var m=/SHA-256:\s*([0-9a-f]{64})/i.exec(j.body||'');if(m){document.getElementById('shav').textContent=m[1];document.getElementById('sha').hidden=false}})
+ .catch(function(){});
+})();
+</script>
+</body></html>

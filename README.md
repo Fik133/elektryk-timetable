@@ -41,3 +41,21 @@ Ostatnio pobrany plan jest zapisywany w telefonie i pokazywany, gdy brak interne
 
 Serwer używa `Europe/Warsaw`; jeśli Windows nie ma bazy IANA, korzysta ze strefy systemowej.
 Opcjonalnie: `py -m pip install tzdata`.
+
+## Strona do pobierania (hosting za darmo)
+
+Katalog `site/` to statyczna strona z przyciskiem pobierania. `.github/workflows/android.yml` po każdym pushu na `main`
+buduje APK, wrzuca go do GitHub Releases jako `plan-lekcji.apk` (stały link `/releases/latest/download/plan-lekcji.apk`)
+i publikuje stronę na GitHub Pages. Adres repozytorium wstawia się sam.
+
+Jednorazowa konfiguracja:
+
+1. Repozytorium musi być **publiczne** (darmowe Pages i pobieranie bez logowania).
+2. **Settings → Pages → Source: GitHub Actions.**
+3. **Stały klucz podpisu** (bez niego nowa wersja nie zaktualizuje starej, trzeba odinstalować). Wygeneruj raz:
+   ```
+   keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+   ```
+   Zakoduj: `base64 -w0 debug.keystore` (Windows PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("debug.keystore"))`)
+   i wklej wynik jako sekret **ANDROID_KEYSTORE_B64** (Settings → Secrets and variables → Actions). Plik `debug.keystore` zachowaj w bezpiecznym miejscu i nie wrzucaj do repozytorium.
+4. Link do szkoły: `https://TWOJ_LOGIN.github.io/NAZWA_REPOZYTORIUM/`
