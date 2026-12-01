@@ -1,12 +1,10 @@
-name: Build APK i strona
+name: Build APK
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
-  id-token: write
 concurrency:
   group: release
   cancel-in-progress: false
@@ -42,17 +40,3 @@ jobs:
           body: "SHA-256: ${{ steps.pkg.outputs.sha }}"
           files: plan-lekcji.apk
           make_latest: true
-  pages:
-    needs: apk
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - run: sed -i "s|__REPO__|${{ github.repository }}|g" site/index.html
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: site }
-      - id: deploy
-        uses: actions/deploy-pages@v4

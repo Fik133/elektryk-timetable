@@ -42,20 +42,25 @@ Ostatnio pobrany plan jest zapisywany w telefonie i pokazywany, gdy brak interne
 Serwer używa `Europe/Warsaw`; jeśli Windows nie ma bazy IANA, korzysta ze strefy systemowej.
 Opcjonalnie: `py -m pip install tzdata`.
 
-## Strona do pobierania (hosting za darmo)
+## Strona do pobierania (Netlify, za darmo)
 
-Katalog `site/` to statyczna strona z przyciskiem pobierania. `.github/workflows/android.yml` po każdym pushu na `main`
-buduje APK, wrzuca go do GitHub Releases jako `plan-lekcji.apk` (stały link `/releases/latest/download/plan-lekcji.apk`)
-i publikuje stronę na GitHub Pages. Adres repozytorium wstawia się sam.
+Katalog `site/` to statyczna strona z przyciskiem pobierania. Podział jest taki:
+
+- **GitHub Actions** (`.github/workflows/android.yml`) po każdym pushu na `main` buduje APK i wrzuca go do GitHub Releases
+  jako `plan-lekcji.apk`. Stały link: `https://github.com/OWNER/REPO/releases/latest/download/plan-lekcji.apk`.
+- **Netlify** hostuje stronę z katalogu `site/` (konfiguracja w `netlify.toml`). Strona sama pobiera numer wersji, rozmiar
+  i sumę SHA-256 z ostatniego wydania, więc nie trzeba jej przebudowywać po każdej nowej wersji APK.
 
 Jednorazowa konfiguracja:
 
-1. Repozytorium musi być **publiczne** (darmowe Pages i pobieranie bez logowania).
-2. **Settings → Pages → Source: GitHub Actions.**
-3. **Stały klucz podpisu** (bez niego nowa wersja nie zaktualizuje starej, trzeba odinstalować). Wygeneruj raz:
+1. Repozytorium na GitHubie musi być **publiczne** (pobieranie bez logowania).
+2. **Netlify → Add new site → Import an existing project** → wybierz repozytorium. Ustawienia buildu wczytają się z `netlify.toml`.
+3. **Site configuration → Environment variables:** dodaj `GITHUB_REPO` = `twoj_login/nazwa_repo` (np. `jan/plan-lekcji`) i uruchom deploy ponownie.
+4. **Stały klucz podpisu** (bez niego nowa wersja nie zaktualizuje starej, trzeba ją odinstalować). Wygeneruj raz:
    ```
    keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
    ```
    Zakoduj: `base64 -w0 debug.keystore` (Windows PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("debug.keystore"))`)
-   i wklej wynik jako sekret **ANDROID_KEYSTORE_B64** (Settings → Secrets and variables → Actions). Plik `debug.keystore` zachowaj w bezpiecznym miejscu i nie wrzucaj do repozytorium.
-4. Link do szkoły: `https://TWOJ_LOGIN.github.io/NAZWA_REPOZYTORIUM/`
+   i wklej wynik jako sekret **ANDROID_KEYSTORE_B64** (GitHub: Settings → Secrets and variables → Actions).
+   Plik `debug.keystore` zachowaj w bezpiecznym miejscu i nie wrzucaj go do repozytorium.
+5. Adres strony: `https://NAZWA.netlify.app` (nazwę zmienisz w Site configuration → Change site name).

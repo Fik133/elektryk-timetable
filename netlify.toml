@@ -1,0 +1,12 @@
+[build]
+  publish = "site"
+  command = "test -n \"$GITHUB_REPO\" || { echo 'Ustaw zmienną GITHUB_REPO (np. jan/plan-lekcji) w Netlify'; exit 1; }; sed -i \"s|__REPO__|$GITHUB_REPO|g\" site/index.html"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
