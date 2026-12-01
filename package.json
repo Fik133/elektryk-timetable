@@ -1,0 +1,17 @@
+{
+  "name": "plan-lekcji-zseio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plan lekcji i zastępstwa — ZSEiO Krosno (aplikacja mobilna)",
+  "scripts": {
+    "sync": "cap sync android",
+    "open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

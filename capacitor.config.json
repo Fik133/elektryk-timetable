@@ -1,0 +1,8 @@
+{
+  "appId": "pl.zseio.planlekcji",
+  "appName": "Plan lekcji ZSEiO",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorHttp": { "enabled": true }
+  }
+}
